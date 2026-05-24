@@ -1,0 +1,43 @@
+# PDF → iiko конвертер — зависимости
+# Установка: pip install -r requirements.txt
+
+# ── Основные (обязательные) ──────────────────────────────────────────────────
+
+# Работа с PDF (текстовые PDF без OCR)
+pdfminer.six>=20221105
+
+# Excel экспорт
+openpyxl>=3.1.0
+
+# Изображения
+Pillow>=10.0.0
+
+# Конвертация PDF в изображения (для сканов)
+pdf2image>=1.17.0
+# Требует: poppler-utils
+# Ubuntu:  sudo apt install poppler-utils
+# macOS:   brew install poppler
+# Windows: https://github.com/oschwartz10612/poppler-windows/releases
+
+# ── OCR движки (выберите один или несколько) ─────────────────────────────────
+
+# Вариант 1: Tesseract (рекомендуется — быстрый, бесплатный)
+pytesseract>=0.3.10
+# Требует: Tesseract OCR
+# Ubuntu:  sudo apt install tesseract-ocr tesseract-ocr-rus
+# macOS:   brew install tesseract tesseract-lang
+# Windows: https://github.com/UB-Mannheim/tesseract/wiki
+
+# Вариант 2: EasyOCR (лучше работает без настройки, тяжелее)
+# easyocr>=1.7.0
+
+# Вариант 3: PaddleOCR (отличное качество таблиц, требует больше места)
+# paddleocr>=2.7.0
+# paddlepaddle>=2.5.0
+
+# ── Предобработка изображений (улучшает OCR качество) ───────────────────────
+opencv-python-headless>=4.8.0
+numpy>=1.24.0
+
+# ── Опционально ──────────────────────────────────────────────────────────────
+pandas>=2.0.0
